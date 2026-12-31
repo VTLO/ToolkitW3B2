@@ -1,0 +1,59 @@
+name: Release
+
+# Tag a commit v1.2.3 (or run manually) to build both dist assets and publish a GitHub Release
+# with them attached — this is the "release workflow" step most third-party store/catalog
+# listings (however they're submitted) ask for: a tagged, reproducible build with real assets.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK (platform-tools, platform 33, build-tools 33.0.2)
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        run: sdkmanager --install "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+
+      - name: Build web bundle
+        run: python3 tools/build_web.py
+
+      - name: Build Android APK
+        working-directory: android
+        env:
+          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
+          BUILD_TOOLS_VERSION: "33.0.2"
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Checksums
+        run: |
+          cd dist
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/ToolkitW3B2-web.zip
+            dist/ToolkitW3B2.apk
+            dist/SHA256SUMS.txt
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

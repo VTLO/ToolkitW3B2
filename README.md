@@ -13,6 +13,15 @@ An **unofficial, independent** autorunner and client for the public **[LeakIX](h
 | **Catalogue** | Curated starting queries — verified plugin ids from LeakIX's public [`l9plugins`](https://github.com/LeakIX/l9plugins) repository (open `.env`/`config.json`/`.git`-config leaks, Apache status pages, Metabase, open MySQL/MongoDB…) plus field-based queries (by software, country, organisation). Scope any entry to one target with one click. |
 | **Autorunner** | Give it one IP or domain **you are authorized to assess**; it runs the host lookup, then every catalogue query across both scopes, live, with a pipeline view — and ends with a downloadable `.zip` (Markdown report + JSON). |
 
+## Downloads
+
+| File | For |
+|---|---|
+| [**ToolkitW3B2.apk**](https://github.com/VTLO/ToolkitW3B2/raw/main/dist/ToolkitW3B2.apk) | Android 7.0+ — WebView shell with a native Java bridge (no CORS restriction, see below) |
+| [**ToolkitW3B2-web.zip**](https://github.com/VTLO/ToolkitW3B2/raw/main/dist/ToolkitW3B2-web.zip) | Any OS — the web app + the Node bridge server |
+
+Each tagged release (`.github/workflows/release.yml`) rebuilds both from source and attaches them, with a `SHA256SUMS.txt`, to that release.
+
 ## ▶ Autorunner
 
 <p align="center"><img src="assets/flow-banner.svg" alt="Autorunner — one target through the whole catalogue" width="100%"></p>
@@ -35,23 +44,32 @@ A free LeakIX **researcher key** (from [leakix.net/plans](https://leakix.net/pla
 
 **`leakix.net` sends no `Access-Control-Allow-Origin` header** (checked directly against the live API) — a browser calling it from any origin other than `leakix.net` itself is blocked by CORS before this app's code ever runs. So:
 
-- **Local server (required almost everywhere)** — `node server/server.js` serves the app and proxies every LeakIX call, so the browser's CORS block doesn't apply, and the key never shows up in your browser's network tab.
+- **Android** — the APK's own Java bridge (`android/`) makes the HTTP request from plain Java, not from the WebView's JS engine. CORS is a browser/JS-engine rule, not an OS one, so it's simply unaffected — no local server needed on the device.
+- **Local server (required everywhere else in a browser)** — `node server/server.js` serves the app and proxies every LeakIX call, so the browser's CORS block doesn't apply, and the key never shows up in your browser's network tab.
 - **Direct** — only works if this app is itself hosted on `leakix.net` (e.g. a browser extension or same-origin deployment). The app detects this and tells you plainly when it can't reach the API directly.
 
-## Run
+## Build
 
 ```sh
-node server/server.js   # http://localhost:8787 — then set that address in Settings
+python3 tools/build_web.py   # dist/ToolkitW3B2-web.zip
+./android/build.sh           # dist/ToolkitW3B2.apk (needs ANDROID_SDK_ROOT: platform-tools, platforms;android-33, build-tools;33.0.2)
 ```
 
-No build step, no dependencies, no framework — vanilla JS, same approach as `Toolkit_W3B1`.
+The APK builds without Gradle: `aapt2` + `javac` + `d8` + `zipalign` + `apksigner` from the standard Android command-line tools. It's signed with `android/vtlo-debug.keystore` (a public debug key, password `android`, alias `vtlo`, generated once for this app) so updates install over earlier builds. Use your own key for a private release.
+
+To just run the web app: `node server/server.js` → `http://localhost:8787` — then set that address in Settings.
+
+No build step for the web app itself, no dependencies, no framework — vanilla JS, same approach as `Toolkit_W3B1`.
 
 ## Layout
 
 ```
 web/        app (vanilla JS PWA, no build step)
 server/     optional Node bridge server (zero dependencies)
+android/    WebView shell + Java bridge (no Gradle)
+tools/      build scripts
 assets/     banners
+dist/       prebuilt downloads
 ```
 
 ## Responsible use
