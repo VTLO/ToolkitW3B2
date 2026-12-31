@@ -1,0 +1,10 @@
+{
+  "name": "toolkitw3b2",
+  "version": "1.0.0",
+  "description": "ToolkitW3B2 — L3akIX Edition — unofficial autorunner and client for the LeakIX API, by VTLO.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node server/server.js"
+  }
+}

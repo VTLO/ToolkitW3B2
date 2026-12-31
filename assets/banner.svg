@@ -1,0 +1,32 @@
+<svg viewBox="0 0 1200 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07080a"/><stop offset="1" stop-color="#15110a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="78%" cy="30%" r="60%">
+      <stop offset="0" stop-color="#e8a23d" stop-opacity="0.35"/><stop offset="1" stop-color="#e8a23d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f3b65c"/><stop offset="1" stop-color="#e8a23d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#glow)"/>
+  <g stroke="#e8a23d" stroke-opacity="0.12" stroke-width="1">
+    <circle cx="960" cy="90" r="70"/><circle cx="960" cy="90" r="110"/><circle cx="960" cy="90" r="150"/>
+  </g>
+  <!-- original VTLO mark: shield + exclamation, gold-on-black (not LeakIX's own logomark) -->
+  <g transform="translate(70,88)">
+    <path d="M40 0 L80 18 L80 56 C80 92 58 116 40 126 C22 116 0 92 0 56 L0 18 Z" fill="none" stroke="url(#gold)" stroke-width="5"/>
+    <rect x="36" y="34" width="8" height="46" rx="3" fill="#e8a23d"/>
+    <circle cx="40" cy="96" r="5" fill="#e8a23d"/>
+  </g>
+  <text x="180" y="110" font-family="Inter,Arial,sans-serif" font-size="56" font-weight="700" fill="#f1f1f3">&#8711;TLO <tspan fill="#e8a23d">ToolkitW3B2</tspan></text>
+  <text x="180" y="150" font-family="Inter,Arial,sans-serif" font-size="22" fill="#9a9da6">L3akIX Edition &#183; unofficial autorunner &amp; client for the LeakIX API</text>
+  <g font-family="JetBrains Mono,monospace" font-size="13" fill="#63666f">
+    <text x="180" y="190">search</text><text x="270" y="190">host</text><text x="340" y="190">catalogue</text><text x="460" y="190">autorunner</text>
+  </g>
+  <g stroke="#e8a23d" stroke-opacity="0.5" stroke-width="2">
+    <line x1="180" y1="210" x2="1130" y2="210"/>
+  </g>
+</svg>
