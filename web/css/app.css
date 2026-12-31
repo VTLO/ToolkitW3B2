@@ -170,3 +170,42 @@ details[open] .chev::before{content:"–"}
 .scanfx{position:relative;overflow:hidden}
 .scanfx::after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:scan 2.4s linear infinite}
 @keyframes scan{0%{top:-5%}100%{top:105%}}
+
+/* ---------------------------------------------------------------- scroll-driven scenes (fx.js) */
+.scene{position:relative;min-height:70vh;display:flex;align-items:center;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.scene .fxl{position:absolute;inset:0;overflow:hidden;background:#0a0b0d}
+.scene .fxl .tl{position:absolute}
+.scene .fxl .t{position:absolute;overflow:hidden;will-change:transform,opacity}
+.scene .fxl .t::before{content:"";position:absolute;inset:0;background-repeat:no-repeat}
+.scene .fxl .im{position:absolute;inset:0;background-size:cover;background-position:center;transition:none}
+.scene .fxl .ln{position:absolute;left:0;right:0;top:var(--r,0%);height:2px;background:linear-gradient(90deg,transparent,var(--ac),transparent);box-shadow:0 0 18px var(--ac)}
+.scene-txt{position:relative;z-index:2;max-width:620px;padding:0 22px;margin:0 auto 0 8%}
+.scene-txt h2{font-size:clamp(26px,4vw,42px);margin-top:6px}
+.scene-txt p{color:var(--mut);margin-top:12px;font-size:15px;line-height:1.6}
+.scene .fxn{position:absolute;right:18px;bottom:14px;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut2);z-index:2}
+.scene::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(7,8,10,.65) 42%,rgba(7,8,10,.15) 100%);z-index:1;pointer-events:none}
+@media (max-width:760px){.scene{min-height:56vh}.scene-txt{margin:0 auto;padding:0 20px}}
+
+/* ---------------------------------------------------------------- downloads list */
+.dl{display:grid;gap:10px;margin-top:20px}
+.dl a{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:10px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--tx);transition:border-color .2s,transform .2s}
+.dl a:hover{border-color:var(--ac);transform:translateX(3px)}
+.dl .k{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ac);min-width:92px}
+.dl .t{flex:1;font-weight:600;font-size:14.5px}
+.dl .t small{display:block;color:var(--mut);font-weight:400;font-size:12.5px;margin-top:3px}
+.dl .ar{font-size:20px;color:var(--ac)}
+.note{margin-top:14px;color:var(--mut2);font-size:12.5px;line-height:1.6}
+
+/* ---------------------------------------------------------------- click ripple */
+.ring{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid var(--ac);pointer-events:none;animation:ripple 1.1s var(--ease) forwards;z-index:5}
+@keyframes ripple{to{width:140px;height:140px;margin:-70px 0 0 -70px;opacity:0}}
+
+/* ---------------------------------------------------------------- bilingual guide (radar backdrop, multi-slide) */
+.guide{position:relative}
+.guide canvas.radar{position:absolute;inset:0;opacity:.5}
+.guide .lang{position:absolute;top:18px;right:18px}
+.guide .gs{position:relative;max-width:460px}
+.guide .art{font-size:40px;line-height:1}
+.guide .warn{color:var(--warn);font-weight:600}
+.guide .gnav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;width:100%}
+.btn.sm{padding:8px 14px;font-size:12.5px;border-radius:20px}

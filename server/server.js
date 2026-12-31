@@ -7,7 +7,9 @@
 var http = require("http"), https = require("https"), fs = require("fs"), path = require("path"), url = require("url");
 
 var ROOT = path.join(__dirname, "..", "web");
-var PORT = process.env.PORT || 8787;
+var argv = process.argv.slice(2);
+var portFlag = argv.indexOf("--port");
+var PORT = (portFlag >= 0 && argv[portFlag + 1]) ? +argv[portFlag + 1] : (process.env.PORT || 8787);
 var MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".webmanifest": "application/manifest+json", ".png": "image/png", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".ttf": "font/ttf" };
 

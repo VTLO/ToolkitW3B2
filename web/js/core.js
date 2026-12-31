@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   var L9 = (window.L9 = window.L9 || {});
-  L9.version = "1.0.0";
+  L9.version = "1.1.0";
 
   /* ------------------------------------------------------------ storage */
   var PREFIX = "l9w3b2_";

@@ -12,15 +12,23 @@ An **unofficial, independent** autorunner and client for the public **[LeakIX](h
 | **Host** | `GET /host/{ip}` — every service and leak LeakIX has on file for one address. |
 | **Catalogue** | Curated starting queries — verified plugin ids from LeakIX's public [`l9plugins`](https://github.com/LeakIX/l9plugins) repository (open `.env`/`config.json`/`.git`-config leaks, Apache status pages, Metabase, open MySQL/MongoDB…) plus field-based queries (by software, country, organisation). Scope any entry to one target with one click. |
 | **Autorunner** | Give it one IP or domain **you are authorized to assess**; it runs the host lookup, then every catalogue query across both scopes, live, with a pipeline view — and ends with a downloadable `.zip` (Markdown report + JSON). |
+| **Downloads** | In-app downloader (**Menu → Downloads**, or `#/downloads`) for the prebuilt APK, PC bundle and checksums straight from this repo — no need to leave the app. |
+
+## Design & onboarding
+
+The scroll-driven FX engine (`web/js/fx.js`), the hero radar canvas and the ripple click feedback are reshaped from [`VTLO/Toolkit_W3B1`](https://github.com/VTLO/Toolkit_W3B1)'s own FX engine for this app's layout and gold/dark palette — procedural SVG art only, no image assets, nothing from LeakIX's own interface. The in-app guide (**Menu → Launch guide**, or first run) is a bilingual (FR/EN) multi-slide walkthrough of every module and of the network-bridge modes below, with a language toggle that's remembered locally.
 
 ## Downloads
 
 | File | For |
 |---|---|
 | [**ToolkitW3B2.apk**](https://github.com/VTLO/ToolkitW3B2/raw/main/dist/ToolkitW3B2.apk) | Android 7.0+ — WebView shell with a native Java bridge (no CORS restriction, see below) |
-| [**ToolkitW3B2-web.zip**](https://github.com/VTLO/ToolkitW3B2/raw/main/dist/ToolkitW3B2-web.zip) | Any OS — the web app + the Node bridge server |
+| [**ToolkitW3B2-web.zip**](https://github.com/VTLO/ToolkitW3B2/raw/main/dist/ToolkitW3B2-web.zip) | Any OS — the web app, the Node bridge server, and `start.sh` / `start.cmd` launchers |
+| [**SHA256SUMS.txt**](https://github.com/VTLO/ToolkitW3B2/raw/main/dist/SHA256SUMS.txt) | Checksums for both files above |
 
-Each tagged release (`.github/workflows/release.yml`) rebuilds both from source and attaches them, with a `SHA256SUMS.txt`, to that release.
+<p align="center"><img src="assets/downloads-banner.svg" alt="Downloads — APK, PC bundle, single file, source" width="100%"></p>
+
+Each tagged release (`.github/workflows/release.yml`) rebuilds all three from source and attaches them to that release. The same list is one tap away inside the app itself (**Menu → Downloads**).
 
 ## ▶ Autorunner
 
@@ -57,7 +65,7 @@ python3 tools/build_web.py   # dist/ToolkitW3B2-web.zip
 
 The APK builds without Gradle: `aapt2` + `javac` + `d8` + `zipalign` + `apksigner` from the standard Android command-line tools. It's signed with `android/vtlo-debug.keystore` (a public debug key, password `android`, alias `vtlo`, generated once for this app) so updates install over earlier builds. Use your own key for a private release.
 
-To just run the web app: `node server/server.js` → `http://localhost:8787` — then set that address in Settings.
+To just run the web app: `./start.sh` (or `start.cmd` on Windows, or directly `node server/server.js`) → `http://localhost:8787` — then set that address in Settings. Both launchers and the server ship inside `ToolkitW3B2-web.zip`.
 
 No build step for the web app itself, no dependencies, no framework — vanilla JS, same approach as `Toolkit_W3B1`.
 
@@ -70,6 +78,8 @@ android/    WebView shell + Java bridge (no Gradle)
 tools/      build scripts
 assets/     banners
 dist/       prebuilt downloads
+start.sh    PC/Mac/Linux launcher for the local bridge server
+start.cmd   Windows launcher for the local bridge server
 ```
 
 ## Responsible use
