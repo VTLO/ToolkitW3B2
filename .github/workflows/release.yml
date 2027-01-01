@@ -42,9 +42,12 @@ jobs:
           ./build.sh
 
       - name: Checksums
+        # Hash only what actually gets attached to the release below — apksigner's
+        # companion ToolkitW3B2.apk.idsig (v4 signing proof) stays out of the list so
+        # nobody checks a hash against a file they were never given.
         run: |
           cd dist
-          sha256sum * > SHA256SUMS.txt
+          sha256sum ToolkitW3B2-web.zip ToolkitW3B2.apk > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Create GitHub Release
